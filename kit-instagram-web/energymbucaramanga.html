@@ -1378,6 +1378,9 @@
       opacity:0;transition:opacity .2s;}
     .gym-nav-btn.nav-active .gym-nav-indicator{opacity:1;}
   </style>
+  <!-- Vercel Web Analytics (visitas) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -3136,12 +3139,27 @@
     document.body.style.overflow = '';
     sessionStorage.setItem('leadDismissed', '1');
   }
+  /* ========== REGISTRO DE LEADS (Google Sheets) ========== */
+  // Pega aquí la URL de la app web de Google Apps Script (termina en /exec)
+  const LEADS_URL = '';
+  function saveLead(data) {
+    try {
+      if (window.va) window.va('event', { name: 'lead_' + data.tipo });
+      if (!LEADS_URL) return;
+      const body = new URLSearchParams({ ...data, pagina: location.href, fecha: new Date().toISOString() });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(LEADS_URL, body))) {
+        fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', body, keepalive: true });
+      }
+    } catch (err) { /* nunca bloquear el envío a WhatsApp */ }
+  }
+
   function submitLead(e) {
     e.preventDefault();
     const f = e.target;
     const nombre = f.nombre.value;
     const correo = f.correo.value;
     const tel = f.telefono.value;
+    saveLead({ tipo: 'clase_gratis', nombre, correo, telefono: tel, servicio: 'Clase gratis' });
     const msg = encodeURIComponent(`¡Hola ENERGYM! Quiero mi clase gratis 💪\n\nNombre: ${nombre}\nCorreo: ${correo}\nTeléfono: ${tel}\n\nMe registré desde la página web.`);
     closeLeadPopup();
     window.open(`https://wa.me/573053600019?text=${msg}`, '_blank');
@@ -3238,6 +3256,7 @@
     const email = inputs[2].value;
     const tel = inputs[3].value;
     const servicio = inputs[4].value;
+    saveLead({ tipo: 'valoracion', nombre: `${nombre} ${apellido}`.trim(), correo: email, telefono: tel, servicio });
     const msg = encodeURIComponent(`Hola ENERGYM! Quiero agendar mi valoración:\n\nNombre: ${nombre} ${apellido}\nEmail: ${email}\nWhatsApp: ${tel}\nServicio: ${servicio}`);
     window.open(`https://wa.me/573053600019?text=${msg}`, '_blank');
     e.target.style.display = 'none';
@@ -3245,9 +3264,13 @@
   }
 
   /* ========== PORTAL CLIENTES ========== */
-  // Credenciales admin fijas
+  // Credenciales admin: solo se guarda el hash SHA-256 de la clave
   const ADMIN_EMAIL = 'admin@energym.co';
-  const ADMIN_PASS  = 'energym2025';
+  const ADMIN_PASS_HASH = '710a9f618c81794e3418506306de98909334c236249d8b7acf8709c8bc6cbc30';
+  async function sha256(txt) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
   // Utilidades localStorage
   const DB = {
@@ -3293,14 +3316,14 @@
     document.getElementById('gymLoginErr').textContent = '';
   }
 
-  function handleLogin() {
+  async function handleLogin() {
     const email = document.getElementById('gymEmail').value.trim().toLowerCase();
     const pass  = document.getElementById('gymPass').value;
     const errEl = document.getElementById('gymLoginErr');
     errEl.textContent = '';
 
     // Admin
-    if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    if (email === ADMIN_EMAIL && (await sha256(pass)) === ADMIN_PASS_HASH) {
       DB.saveSession({ email, role: 'admin', nombre: 'Entrenador' });
       currentEmail = email;
       closeLoginModal();
