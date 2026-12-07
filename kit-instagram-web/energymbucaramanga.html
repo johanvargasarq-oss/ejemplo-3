@@ -52,7 +52,7 @@
     ],
     "logo": "https://energymbucaramanga.vercel.app/assets/energymbucaramanga/logo.png",
     "telephone": "+573053600019",
-    "priceRange": "$300.000–$480.000 COP",
+    "priceRange": "$330.000–$450.000 COP",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Cra 38 #48a-118",
@@ -84,8 +84,8 @@
     "mainEntity": [
       { "@type": "Question", "name": "¿Dónde está ubicado ENERGYM en Bucaramanga?", "acceptedAnswer": { "@type": "Answer", "text": "ENERGYM está ubicado en la Cra 38 #48a-118, Bucaramanga, Santander, Colombia. Puedes ver la ubicación exacta en el mapa de la sección de contacto." } },
       { "@type": "Question", "name": "¿Cuáles son los horarios de ENERGYM?", "acceptedAnswer": { "@type": "Answer", "text": "De lunes a viernes atendemos de 5:00 a.m. a 9:00 p.m., los sábados de 7:00 a.m. a 3:00 p.m. y en festivos de 9:00 a.m. a 1:00 p.m." } },
-      { "@type": "Question", "name": "¿Cuánto cuesta entrenar en ENERGYM?", "acceptedAnswer": { "@type": "Answer", "text": "Manejamos planes de 3, 5 y 7 meses de fidelidad, con precios de referencia entre $300.000 y $480.000 COP según la duración. Son precios de referencia — te recomendamos confirmar disponibilidad y valores directamente con ENERGYM por WhatsApp." } },
-      { "@type": "Question", "name": "¿Qué planes ofrece ENERGYM?", "acceptedAnswer": { "@type": "Answer", "text": "Tenemos tres planes con fidelidad de 3, 5 y 7 meses. Todos incluyen valoración inicial, asesoría nutricional y clases grupales semipersonalizadas." } },
+      { "@type": "Question", "name": "¿Cuánto cuesta entrenar en ENERGYM?", "acceptedAnswer": { "@type": "Answer", "text": "Manejamos planes de 3, 4 y 6 meses de fidelidad, con precios de referencia entre $330.000 y $450.000 COP según la duración. Son precios de referencia — te recomendamos confirmar disponibilidad y valores directamente con ENERGYM por WhatsApp." } },
+      { "@type": "Question", "name": "¿Qué planes ofrece ENERGYM?", "acceptedAnswer": { "@type": "Answer", "text": "Tenemos tres planes con fidelidad de 3, 4 y 6 meses. Todos incluyen valoración inicial, asesoría nutricional y clases grupales semipersonalizadas." } },
       { "@type": "Question", "name": "¿ENERGYM tiene entrenamiento funcional?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, el entrenamiento funcional es una de nuestras disciplinas principales, con zona equipada para trabajar fuerza, resistencia y flexibilidad." } },
       { "@type": "Question", "name": "¿ENERGYM tiene clases de rumba?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, ofrecemos clases de rumba fitness con instructores dedicados a esta disciplina." } },
       { "@type": "Question", "name": "¿Puedo entrenar en ENERGYM si soy principiante?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todos los planes incluyen una valoración inicial y contamos con acompañamiento personalizado, pensado para quienes empiezan desde cero igual que para quienes ya tienen experiencia." } },
@@ -876,7 +876,7 @@
       transition: background .2s, color .2s;
     }
     .plan-filter-btn.active, .plan-filter-btn:hover { background: var(--green); color: #000; }
-    .planes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; align-items: start; }
+    .planes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.6rem; align-items: start; }
     .plan-card {
       background: #181818; border: 1px solid #2a2a2a; border-radius: 20px;
       overflow: hidden; display: flex; flex-direction: column; position: relative;
@@ -934,13 +934,14 @@
     .plan-include-item::before { content: '✓'; color: var(--green); font-weight: 800; font-size: .8rem; flex-shrink: 0; }
     .plan-test-note { text-align: center; font-size: .7rem; color: rgba(255,255,255,.3); margin-top: 1.5rem; font-style: italic; }
     .plan-compare { max-width: 780px; margin: 3rem auto 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .plan-compare-row { display: grid; grid-template-columns: 1.4fr repeat(3,1fr); }
+    .plan-compare-row { display: grid; grid-template-columns: 1.4fr repeat(4,1fr); }
     .plan-compare-row:not(:last-child) { border-bottom: 1px solid var(--border); }
     .plan-compare-cell { padding: .8rem 1rem; font-size: .74rem; color: var(--text); text-align: center; }
     .plan-compare-cell:first-child { text-align: left; color: var(--muted); font-weight: 600; }
     .plan-compare-row.hdr .plan-compare-cell { font-family: 'Rajdhani', sans-serif; font-weight: 800; color: #fff; text-transform: uppercase; font-size: .78rem; letter-spacing: .5px; background: rgba(155,53,217,.08); }
     .plan-compare-cell strong { color: var(--green); }
     @media (max-width: 600px) { .plan-compare-cell { padding: .6rem .4rem; font-size: .64rem; } }
+    @media (max-width: 1200px) and (min-width: 901px) { .planes-grid { grid-template-columns: repeat(2,1fr); max-width: 860px; margin: 0 auto; } }
     @media (max-width: 900px) { .planes-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; } }
 
     /* RESEÑAS */
@@ -1725,7 +1726,7 @@
           <div class="gym-field"><label>Inicio plan</label><input type="date" id="nInicio"></div>
           <div class="gym-field"><label>Fin plan</label><input type="date" id="nFin"></div>
         </div>
-        <div class="gym-field"><label>Valor x mes</label><input type="text" id="nValor" placeholder="$300.000"></div>
+        <div class="gym-field"><label>Valor x mes</label><input type="text" id="nValor" placeholder="$75.000"></div>
         <button class="gym-save" onclick="addCliente()">Crear cliente</button>
         <div class="gym-msg" id="msgAdd"></div>
       </div>
@@ -2277,24 +2278,23 @@
     <div class="planes-filters">
       <button class="plan-filter-btn active" onclick="filterPlanes('todos',this)">Todos los planes</button>
       <button class="plan-filter-btn" onclick="filterPlanes('trimestral',this)">3 Meses</button>
-      <button class="plan-filter-btn" onclick="filterPlanes('semestral',this)">5 Meses</button>
-      <button class="plan-filter-btn" onclick="filterPlanes('anual',this)">7 Meses</button>
+      <button class="plan-filter-btn" onclick="filterPlanes('semestral',this)">4 Meses</button>
+      <button class="plan-filter-btn" onclick="filterPlanes('anual',this)">6 Meses</button>
+      <button class="plan-filter-btn" onclick="filterPlanes('pareja',this)">En pareja</button>
     </div>
     <div class="planes-grid" id="planesGrid">
 
       <!-- PLAN 1 -->
       <div class="plan-card rv rv-scale" data-tipo="trimestral">
         <div style="position:relative;">
-          <div class="plan-img" style="position:relative;aspect-ratio:4/3;overflow:hidden;">
-            <img src="assets/energymbucaramanga/foto_03.jpg" alt="Plan 3 Meses ENERGYM" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%);"></div>
+          <div class="plan-img" style="position:relative;aspect-ratio:9/16;overflow:hidden;">
+            <img src="assets/energymbucaramanga/plan_3_meses.jpg" alt="Plan 3 Meses ENERGYM por $330.000" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
-          <div class="plan-label-overlay">3 MESES</div>
         </div>
         <div class="plan-body">
           <h3 class="plan-name">Plan 3 Meses</h3>
           <div class="plan-desc">Motivación y acompañamiento para empezar tu cambio.</div>
-          <div class="plan-price">$300.000</div>
+          <div class="plan-price">$330.000</div>
           <div class="plan-price-note" style="text-decoration:line-through;color:#888;">$450.000</div>
           <div class="plan-detail"><strong>Fidelidad 3 meses</strong></div>
           <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20del%20Plan%203%20Meses','_blank')">Lo quiero</button>
@@ -2316,19 +2316,17 @@
       <div class="plan-card featured rv rv-scale rv-d1" data-tipo="semestral">
         <div class="plan-badge">Más recomendado</div>
         <div style="position:relative;margin-top:1px;">
-          <div class="plan-img" style="position:relative;aspect-ratio:4/3;overflow:hidden;">
-            <img src="assets/energymbucaramanga/foto_07.jpg" alt="Plan 5 Meses ENERGYM" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%);"></div>
+          <div class="plan-img" style="position:relative;aspect-ratio:9/16;overflow:hidden;">
+            <img src="assets/energymbucaramanga/plan_4_meses.jpg" alt="Plan 4 Meses ENERGYM por $360.000" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
-          <div class="plan-label-overlay">5 MESES</div>
         </div>
         <div class="plan-body">
-          <h3 class="plan-name">Plan 5 Meses</h3>
+          <h3 class="plan-name">Plan 4 Meses</h3>
           <div class="plan-desc">Resultados reales con clases semipersonalizadas.</div>
-          <div class="plan-price">$390.000</div>
+          <div class="plan-price">$360.000</div>
           <div class="plan-price-note" style="text-decoration:line-through;color:#888;">$650.000</div>
-          <div class="plan-detail"><strong>Fidelidad 5 meses</strong></div>
-          <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20del%20Plan%205%20Meses','_blank')">Lo quiero</button>
+          <div class="plan-detail"><strong>Fidelidad 4 meses</strong></div>
+          <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20del%20Plan%204%20Meses','_blank')">Lo quiero</button>
         </div>
         <div class="plan-toggle" onclick="togglePlan(this)">
           <span>¿Qué incluye?</span><span class="plan-toggle-icon">▾</span>
@@ -2346,19 +2344,17 @@
       <!-- PLAN 3 -->
       <div class="plan-card rv rv-scale rv-d2" data-tipo="anual">
         <div style="position:relative;">
-          <div class="plan-img" style="position:relative;aspect-ratio:4/3;overflow:hidden;">
-            <img src="assets/energymbucaramanga/foto_11.jpg" alt="Plan 7 Meses ENERGYM" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;">
-            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%);"></div>
+          <div class="plan-img" style="position:relative;aspect-ratio:9/16;overflow:hidden;">
+            <img src="assets/energymbucaramanga/plan_6_meses.jpg" alt="Plan 6 Meses ENERGYM por $450.000" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
           </div>
-          <div class="plan-label-overlay">7 MESES</div>
         </div>
         <div class="plan-body">
-          <h3 class="plan-name">Plan 7 Meses</h3>
+          <h3 class="plan-name">Plan 6 Meses</h3>
           <div class="plan-desc">La mejor inversión para una transformación completa.</div>
-          <div class="plan-price">$480.000</div>
-          <div class="plan-price-note" style="color:var(--green);font-weight:700;">$68.600 x mes</div>
-          <div class="plan-detail"><strong>Fidelidad 7 meses</strong></div>
-          <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20del%20Plan%207%20Meses','_blank')">Lo quiero</button>
+          <div class="plan-price">$450.000</div>
+          <div class="plan-price-note" style="color:var(--green);font-weight:700;">$75.000 x mes</div>
+          <div class="plan-detail"><strong>Fidelidad 6 meses</strong></div>
+          <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20del%20Plan%206%20Meses','_blank')">Lo quiero</button>
         </div>
         <div class="plan-toggle" onclick="togglePlan(this)">
           <span>¿Qué incluye?</span><span class="plan-toggle-icon">▾</span>
@@ -2373,22 +2369,54 @@
         </div>
       </div>
 
+      <!-- PLAN 4: PROMO PAREJA -->
+      <div class="plan-card rv rv-scale rv-d3" data-tipo="pareja">
+        <div class="plan-badge" style="background:#d93bd9;color:#fff;">Promo pareja</div>
+        <div style="position:relative;margin-top:1px;">
+          <div class="plan-img" style="position:relative;aspect-ratio:9/16;overflow:hidden;">
+            <img src="assets/energymbucaramanga/plan_6_meses_pareja.jpg" alt="Promo 6 Meses en Pareja ENERGYM por $400.000 cada uno" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </div>
+        </div>
+        <div class="plan-body">
+          <h3 class="plan-name">6 Meses en Pareja</h3>
+          <div class="plan-desc">Entrena con tu pareja, amigo o familiar y ahorren juntos.</div>
+          <div class="plan-price">$400.000 <span>c/u</span></div>
+          <div class="plan-price-note" style="text-decoration:line-through;color:#888;">Antes $580.000</div>
+          <div class="plan-detail"><strong>Fidelidad 6 meses · 2 personas</strong></div>
+          <button class="plan-cta" onclick="window.open('https://wa.me/573053600019?text=Hola%20ENERGYM!%20Quiero%20info%20de%20la%20promo%206%20Meses%20en%20Pareja','_blank')">Lo queremos</button>
+        </div>
+        <div class="plan-toggle" onclick="togglePlan(this)">
+          <span>¿Qué incluye?</span><span class="plan-toggle-icon">▾</span>
+        </div>
+        <div class="plan-includes">
+          <div class="plan-includes-inner">
+            <div class="plan-include-item">💪 Acompañamiento</div>
+            <div class="plan-include-item">🔥 Entreno funcional</div>
+            <div class="plan-include-item">🏋️ Máquinas &amp; pesas</div>
+            <div class="plan-include-item">❤️ Asesoramiento nutricional</div>
+          </div>
+        </div>
+      </div>
+
     </div>
     <div class="plan-compare rv">
       <div class="plan-compare-row hdr">
         <div class="plan-compare-cell">Comparación</div>
         <div class="plan-compare-cell">3 Meses</div>
-        <div class="plan-compare-cell">5 Meses</div>
-        <div class="plan-compare-cell">7 Meses</div>
+        <div class="plan-compare-cell">4 Meses</div>
+        <div class="plan-compare-cell">6 Meses</div>
+        <div class="plan-compare-cell">Pareja</div>
       </div>
       <div class="plan-compare-row">
         <div class="plan-compare-cell">Precio</div>
-        <div class="plan-compare-cell">$300.000</div>
-        <div class="plan-compare-cell"><strong>$390.000</strong></div>
-        <div class="plan-compare-cell">$480.000</div>
+        <div class="plan-compare-cell">$330.000</div>
+        <div class="plan-compare-cell"><strong>$360.000</strong></div>
+        <div class="plan-compare-cell">$450.000</div>
+        <div class="plan-compare-cell">$400.000 c/u</div>
       </div>
       <div class="plan-compare-row">
         <div class="plan-compare-cell">Valoración inicial</div>
+        <div class="plan-compare-cell">✓</div>
         <div class="plan-compare-cell">✓</div>
         <div class="plan-compare-cell">✓</div>
         <div class="plan-compare-cell">✓</div>
@@ -2398,12 +2426,14 @@
         <div class="plan-compare-cell">✓</div>
         <div class="plan-compare-cell">✓</div>
         <div class="plan-compare-cell">✓</div>
+        <div class="plan-compare-cell">✓</div>
       </div>
       <div class="plan-compare-row">
         <div class="plan-compare-cell">Recomendado</div>
         <div class="plan-compare-cell">—</div>
         <div class="plan-compare-cell"><strong>★ Sí</strong></div>
         <div class="plan-compare-cell">—</div>
+        <div class="plan-compare-cell"><strong>2x1 ahorro</strong></div>
       </div>
     </div>
     <p class="plan-test-note">📲 ¿Tienes dudas? Escríbenos al <strong>+57 305 360 0019</strong> y te asesoramos</p>
@@ -2588,12 +2618,12 @@
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">¿Cuánto cuesta entrenar en ENERGYM?<span class="faq-q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner">Manejamos planes de 3, 5 y 7 meses de fidelidad, con precios de referencia entre $300.000 y $480.000 COP según la duración. Son precios de referencia — te recomendamos confirmar disponibilidad y valores directamente con ENERGYM por WhatsApp.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Manejamos planes de 3, 4 y 6 meses de fidelidad, con precios de referencia entre $330.000 y $450.000 COP según la duración. Son precios de referencia — te recomendamos confirmar disponibilidad y valores directamente con ENERGYM por WhatsApp.</div></div>
       </div>
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">¿Qué planes ofrece ENERGYM?<span class="faq-q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-inner">Tenemos tres planes con fidelidad de 3, 5 y 7 meses. Todos incluyen valoración inicial, asesoría nutricional y clases grupales semipersonalizadas. Puedes comparar los planes en la sección de Planes.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Tenemos tres planes con fidelidad de 3, 4 y 6 meses. Todos incluyen valoración inicial, asesoría nutricional y clases grupales semipersonalizadas. Puedes comparar los planes en la sección de Planes.</div></div>
       </div>
 
       <div class="faq-item">
